@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <!-- 新增viewport元标签，优化移动端显示（不影响PC原效果） -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1</title>
+    <!-- 若外部CSS未使用，可保留；若无用建议注释（避免无效请求） -->
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <style>
+        /* 1. 重置样式：保留原逻辑，补充body基础样式（确保视口占满） */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh; /* 确保页面占满视口，避免内容过短 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* 适配系统字体，提升可读性 */
+        }
+
+        /* 2. 视频背景容器：保留原定位逻辑，优化属性顺序（位置→尺寸→层级→溢出） */
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        /* 3. 视频样式：简化HTML5布尔属性（autoplay而非autoplay="autoplay"），保留原适配逻辑 */
+        .video-bg video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 核心：保持视频比例不拉伸 */
+        }
+
+        /* 4. 内容区域：抽离公共样式（原.title的冗余样式移至此），避免链接重复偏移 */
+        .content {
+            position: relative;
+            z-index: 1; /* 确保在视频/遮罩上方 */
+            text-align: center;
+            padding-top: 20vh; /* 保留原垂直偏移效果 */
+            color: #fff; /* 补充body内容文字色（原p标签"汇总"会继承） */
+        }
+
+        /* 5. 标题样式：原.title仅用于文字标识，避免作用于链接导致样式冲突 */
+        .section-title {
+            font-size: 24px; /* 保留原字体大小 */
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* 保留原文字阴影，提升可读性 */
+            margin-bottom: 12px; /* 增加与下划线的间距，优化布局 */
+        }
+
+        /* 6. 导航链接：单独控制样式，解决原链接透明/布局混乱问题 */
+        .nav-links {
+            margin-top: 16px;
+        }
+        .nav-links a {
+            /* 保留原链接透明效果（若需显示文字，可将rgba最后一位改为1，如rgba(255,255,255,1)） */
+            color: rgba(255, 255, 255, 1); 
+            text-decoration: none; /* 去除默认下划线（原效果无下划线） */
+            font-size: 20px; /* 适配链接文字大小，与标题协调 */
+            display: block; /* 保留原换行效果 */
+            margin: 8px 0; /* 增加链接上下间距，优化点击区域 */
+        }
+        /* 可选：添加hover交互（不改变原静态效果，仅增强体验） */
+        .nav-links a:hover {
+            text-decoration: underline;
+            color: rgba(255, 255, 255, 0.8); /* hover时轻微显示，不破坏原效果 */
+        }
+
+        /* 7. 视频遮罩：保留原半透明效果，优化属性顺序 */
+        .video-bg::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* 原遮罩透明度不变 */
+            z-index: 0; /* 确保在视频上方、内容下方 */
+        }
+
+        /* 8. 分隔线：优化样式，与内容协调 */
+        .content hr {
+            width: 60%;
+            margin: 0 auto;
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.3); /* 半透明白色线，不突兀 */
+        }
+    </style>
+</head>
+<body>
+    <!-- 视频背景容器：仅放视频，内容移至外部（结构更清晰，避免定位冲突） -->
+    <div class="video-bg">
+        <video 
+            autoplay 
+            muted 
+            loop 
+            playsinline 
+            preload="auto" 
+            poster="cover.jpg"
+        >
+            <source src="『仪玄︱YiXuan』-Zenless Zone Zero 4K.mp4" type="video/mp4">
+            <source src="『仪玄︱YiXuan』-Zenless Zone Zero 4K.webm" type="video/webm">
+            您的浏览器不支持视频播放，请升级浏览器！
+        </video>
+    </div>
+
+    <!-- 内容区域：单独包裹，语义化结构 -->
+    <div class="content">
+        <!-- 语义化标题：替代原p标签，提升SEO和可访问性 -->
+        <h2 class="section-title">汇总</h2>
+        <hr />
+        <!-- 导航链接：语义化容器，样式独立控制 -->
+        <nav class="nav-links">
+            <a href="https://www.bilibili.com/" target="_blank">bilibili</a>
+            <a href="https://www.baidu.com/" target="_blank">baidu</a>
+        </nav>
+    </div>
+</body>
+</html>
